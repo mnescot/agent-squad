@@ -1,0 +1,18 @@
+# Caddy v2 reverse proxy in front of the web app. Caddy automatically
+# obtains a Let's Encrypt cert for the configured hostname.
+#
+# Run with:  caddy run --config Caddyfile
+
+gpu.example.org {
+    encode gzip
+    reverse_proxy 127.0.0.1:8080 {
+        header_up X-Forwarded-Proto https
+    }
+    # Strict CSP - the dashboard only loads its own static assets.
+    header {
+        Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self';"
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+}

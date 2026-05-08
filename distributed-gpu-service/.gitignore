@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+workspaces/
+models/
+infra/tls/gpu-server.key
+infra/tls/gpu-server.crt
+infra/tls/openssl.cnf
+gpu-server.out.log
+gpu-server.err.log

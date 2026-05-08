@@ -1,0 +1,22 @@
+[Unit]
+Description=GPU Service Web App
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gpuweb
+Group=gpuweb
+WorkingDirectory=/opt/gpu-web
+EnvironmentFile=/opt/gpu-web/.env
+ExecStart=/opt/gpu-web/.venv/bin/gpu-web
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/gpu-web
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,28 @@
+# WireGuard server config for the GPU host (Site B).
+#
+# Save as C:\Program Files\WireGuard\Data\Configurations\gpu-tunnel.conf
+# (Windows) or /etc/wireguard/gpu-tunnel.conf (Linux router).
+#
+# Generate the keys with:
+#   wg genkey | tee server.key | wg pubkey > server.pub
+#   wg genkey | tee client.key | wg pubkey > client.pub
+#
+# Allocate one IP per peer from a private range (here 10.42.0.0/24).
+
+[Interface]
+PrivateKey = <server.key contents>
+Address    = 10.42.0.1/24
+ListenPort = 51820
+# Linux only: enable IP forwarding so the GPU host can route to other peers
+# if you add more sites later. Not needed if this host is the only target.
+# PostUp   = sysctl -w net.ipv4.ip_forward=1
+
+# Site A web app + administrator's PC.
+[Peer]
+PublicKey  = <client.pub for site A>
+AllowedIPs = 10.42.0.10/32
+
+# Additional client PCs - add one [Peer] block per device.
+[Peer]
+PublicKey  = <client.pub for laptop>
+AllowedIPs = 10.42.0.11/32

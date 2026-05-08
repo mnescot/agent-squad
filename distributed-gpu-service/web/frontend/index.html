@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GPU Service</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>GPU Service</h1>
+    <div class="user">
+      <span id="who"></span>
+      <form method="POST" action="/auth/logout">
+        <button type="submit" class="link">Sign out</button>
+      </form>
+    </div>
+  </header>
+
+  <nav>
+    <button data-tab="dashboard" class="active">Dashboard</button>
+    <button data-tab="jobs">Jobs</button>
+    <button data-tab="models">Models</button>
+    <button data-tab="api-token">API token</button>
+  </nav>
+
+  <main>
+    <section id="tab-dashboard" class="tab active">
+      <h2>System</h2>
+      <div id="gpus" class="card">loading...</div>
+      <h2>Recent jobs</h2>
+      <div id="recent" class="card">loading...</div>
+    </section>
+
+    <section id="tab-jobs" class="tab">
+      <h2>All jobs</h2>
+      <div class="card">
+        <table id="jobs-table">
+          <thead>
+            <tr>
+              <th>id</th><th>name</th><th>status</th><th>submitted</th>
+              <th>exit</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="job-detail" class="card hidden">
+        <h3>Job <span id="jd-id"></span></h3>
+        <div id="jd-meta"></div>
+        <h4>Logs</h4>
+        <pre id="jd-logs" class="logs"></pre>
+        <h4>Artifacts</h4>
+        <ul id="jd-artifacts"></ul>
+      </div>
+    </section>
+
+    <section id="tab-models" class="tab">
+      <h2>Registered models</h2>
+      <div id="models" class="card">loading...</div>
+      <h2>Run inference</h2>
+      <div class="card">
+        <label>Model
+          <input id="inf-model" placeholder="linreg" />
+        </label>
+        <label>Version
+          <input id="inf-version" value="1" />
+        </label>
+        <label>Payload (JSON)
+          <textarea id="inf-payload" rows="4">{"features":[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8]}</textarea>
+        </label>
+        <button id="inf-run">Predict</button>
+        <pre id="inf-result"></pre>
+      </div>
+    </section>
+
+    <section id="tab-api-token" class="tab">
+      <h2>API token</h2>
+      <div class="card">
+        <p>
+          Paste this into <code>~/.gpuc/config.toml</code> as the <code>token</code>
+          field. The token is the same JWT that authenticates your browser session
+          and expires when your session does.
+        </p>
+        <textarea id="api-token" rows="4" readonly></textarea>
+        <p class="muted">Expires: <span id="api-token-exp"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
